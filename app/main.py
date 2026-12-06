@@ -1,6 +1,3 @@
-from collections.abc import Callable
-from typing import Any
-
 from app.config import DATASET_URL, TIMEOUT, FILE_PATH
 from app.core import (
     get_largest_meteorites,
