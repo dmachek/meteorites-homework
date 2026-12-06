@@ -4,24 +4,24 @@ def get_meteorite_count(meteorites: list) -> int:
 
 def get_largest_meteorites(meteorites: list) -> list:
     """Get the largest meteorite(s) from the data."""
-    largest_meteorites = []
-    max_mass = 0
+    largest = []
+    max_mass = None
 
     for meteorite in meteorites:
-        mass = meteorite.get("mass")
-        
-        if not mass:
+        try:
+            mass = float(meteorite.get("mass"))
+        except (TypeError, ValueError):
             continue
 
-        mass = float(mass)
-
-        if mass > max_mass:
-            largest_meteorites = [meteorite]
+        if mass < 0:
+            continue
+        if max_mass is None or mass > max_mass:
+            largest = [meteorite]
             max_mass = mass
         elif mass == max_mass:
-            largest_meteorites.append(meteorite)
+            largest.append(meteorite)
 
-    return largest_meteorites
+    return largest
 
 def get_most_frequent_years(meteorites: list) -> list:
     """Get the most frequent year(s) for meteorite falls."""

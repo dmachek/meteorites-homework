@@ -31,8 +31,8 @@ REPORT = [
 def main() -> int:
     """Main entry point for the application."""
     try:
-        # meteorites = load_data_from_url(DATASET_URL, TIMEOUT)
-        meteorites = load_data_from_file(FILE_PATH)
+        meteorites = load_data_from_url(DATASET_URL, TIMEOUT)
+        # meteorites = load_data_from_file(FILE_PATH)
     except Exception:
         logger.exception("Could not load meteorite data")
         return 1
