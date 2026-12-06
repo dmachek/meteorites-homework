@@ -1,0 +1,1 @@
+DATASET_URL = "https://dmachek.github.io/meteorites-homework/meteorite_landings.json"
